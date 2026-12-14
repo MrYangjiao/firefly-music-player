@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 唱片圆盘（中灰） -->
+    <path
+        android:fillColor="#C4C8D0"
+        android:pathData="M12,3 a9,9 0 1,1 0,18 a9,9 0 1,1 0,-18 z" />
+    <!-- 中心标签（浅灰） -->
+    <path
+        android:fillColor="#EEF0F3"
+        android:pathData="M12,8.8 a3.2,3.2 0 1,1 0,6.4 a3.2,3.2 0 1,1 0,-6.4 z" />
+    <!-- 中心孔（中灰） -->
+    <path
+        android:fillColor="#C4C8D0"
+        android:pathData="M12,11.1 a0.9,0.9 0 1,1 0,1.8 a0.9,0.9 0 1,1 0,-1.8 z" />
+</vector>

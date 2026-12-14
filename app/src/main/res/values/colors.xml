@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌色 -->
+    <color name="brand_red">#E60026</color>
+
+    <!-- 浅色配色（沿用旧颜色名，值改为浅色系） -->
+    <color name="bg_dark">#F5F6F8</color>
+    <color name="surface_dark">#FFFFFF</color>
+    <color name="card_dark">#FFFFFF</color>
+    <color name="divider">#E8E9EC</color>
+    <color name="text_primary">#1B1C1E</color>
+    <color name="text_secondary">#6B6E75</color>
+    <color name="text_tertiary">#9A9DA5</color>
+    <color name="lyric_active">#1B1C1E</color>
+    <color name="lyric_inactive">#9A9DA5</color>
+
+    <!-- 浅色专用：搜索框/卡片描边、抽屉背景 -->
+    <color name="search_box_bg">#FFFFFF</color>
+    <color name="chip_bg">#ECEEF1</color>
+    <color name="chip_selected_bg">#1B1C1E</color>
+    <color name="chip_selected_text">#FFFFFF</color>
+</resources>

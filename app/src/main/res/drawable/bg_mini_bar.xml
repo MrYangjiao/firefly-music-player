@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 底色 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_dark" />
+        </shape>
+    </item>
+    <!-- 顶部一条轮廓分隔线，与上方歌单区分开 -->
+    <item android:height="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/divider" />
+        </shape>
+    </item>
+</layer-list>

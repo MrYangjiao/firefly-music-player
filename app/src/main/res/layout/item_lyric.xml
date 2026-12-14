@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lyricLine"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="11dp"
+    android:gravity="center"
+    android:textAlignment="center"
+    android:textColor="@color/lyric_inactive"
+    android:textSize="15sp"
+    android:lineSpacingMultiplier="1.3" />

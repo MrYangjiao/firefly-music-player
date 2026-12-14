@@ -1,0 +1,13 @@
+# 自动识别文本文件，仓库内统一 LF
+* text=auto eol=lf
+
+# 批处理脚本保持 CRLF
+*.bat text eol=crlf
+
+# 二进制资源不做换行/差异转换
+*.jar binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.aab binary
+*.apk binary

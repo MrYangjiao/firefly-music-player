@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Firefly" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_red</item>
+        <item name="colorPrimaryDark">@color/brand_red</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <!-- targetSdk 35 默认强制边缘到边缘，退出该强制，让内容自动避开状态栏，避免盖住时间/电量。 -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <!-- 浅色背景：状态栏图标/文字用深色。 -->
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- 强调色预设：仅覆盖主色，其余继承基础主题 -->
+    <style name="Theme.Firefly.Accent0" parent="Theme.Firefly">
+        <item name="colorPrimary">#E60026</item>
+        <item name="colorPrimaryDark">#E60026</item>
+    </style>
+    <style name="Theme.Firefly.Accent1" parent="Theme.Firefly">
+        <item name="colorPrimary">#1E6FEB</item>
+        <item name="colorPrimaryDark">#1E6FEB</item>
+    </style>
+    <style name="Theme.Firefly.Accent2" parent="Theme.Firefly">
+        <item name="colorPrimary">#1FA971</item>
+        <item name="colorPrimaryDark">#1FA971</item>
+    </style>
+    <style name="Theme.Firefly.Accent3" parent="Theme.Firefly">
+        <item name="colorPrimary">#7A5CE0</item>
+        <item name="colorPrimaryDark">#7A5CE0</item>
+    </style>
+    <style name="Theme.Firefly.Accent4" parent="Theme.Firefly">
+        <item name="colorPrimary">#E8821E</item>
+        <item name="colorPrimaryDark">#E8821E</item>
+    </style>
+
+</resources>

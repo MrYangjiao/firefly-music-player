@@ -1,0 +1,34 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Compiled / build output
+build/
+app/build/
+**/build/
+
+# Gradle
+.gradle/
+.kotlin/
+gradle-app.setting
+build.pid
+
+# Local configuration (SDK path, machine-specific)
+local.properties
+
+# Android Studio / IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.caches/
+naveditor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / captures
+*.log
+captures/

@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 双联八分音符：线条描边风格，中性灰，透明背景 -->
+    <path
+        android:strokeColor="#808080"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M5.8,15.5 a2.6,2.1 0 1,1 0,4.2 a2.6,2.1 0 1,1 0,-4.2 z
+            M15.8,13.5 a2.6,2.1 0 1,1 0,4.2 a2.6,2.1 0 1,1 0,-4.2 z
+            M8.15,5.5 L8.15,17.6
+            M18.15,5.5 L18.15,15.6
+            M8.15,5.5 L18.15,5.5" />
+</vector>
