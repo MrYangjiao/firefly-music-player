@@ -19,6 +19,7 @@
     <string name="about_privacy">隐私说明：开启联网匹配歌词时，歌曲标题与歌手会发送给第三方歌词源（Lrclib、lrc.cx）用于检索；关闭联网开关后不再发起请求。</string>
     <string name="about_thanks">开源致谢：AndroidX / Media3、jaudiotagger、Lrclib、lrc.cx。</string>
     <string name="about_contact_title">联系我们</string>
+    <string name="about_changelog">更新记录</string>
     <string name="about_contact_desc">欢迎提出宝贵意见，欢迎联系 Firefly 反馈问题与建议。</string>
     <string name="about_contact_action">微信二维码</string>
 </resources>
