@@ -11,8 +11,8 @@ android {
         applicationId = "com.yj.firefly"
         minSdk = 29
         targetSdk = 35
-        versionCode = 51
-        versionName = "0.5.1"
+        versionCode = 52
+        versionName = "0.5.2"
     }
 
     buildTypes {

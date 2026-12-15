@@ -104,7 +104,7 @@ class PlayerActivity : AppCompatActivity() {
         controller = (application as FireflyApp).playerController
         lyricsLoader = LyricsLoader(this)
         lyricsLoader.offlineOnly = !com.yj.firefly.data.Preferences.isOnlineLyrics(this)
-        offsetMs = com.yj.firefly.data.Preferences.lyricOffsetMs(this)
+        offsetMs = 0L
 
         setupPager()
         setupLyricList()
@@ -212,6 +212,10 @@ class PlayerActivity : AppCompatActivity() {
     private fun observeState() {
         controller.currentSong.observe(this) { song ->
             currentSong = song
+            // 偏移按单曲保存：切到这首歌就用它自己的校准值。
+            offsetMs = song?.let {
+                com.yj.firefly.data.Preferences.lyricOffsetMs(this, it.id)
+            } ?: 0L
             mainPage.playerTitle.text = song?.title ?: "未在播放"
             mainPage.playerArtist.text = song?.artist.orEmpty()
             val fullTitle = song?.let {
@@ -330,8 +334,9 @@ class PlayerActivity : AppCompatActivity() {
         binding.btnRepeatMode.contentDescription = desc
     }
 
-    /** 歌词时间偏移校准：提前/延后 0.1 或 0.5 秒，或重置。 */
+    /** 歌词时间偏移校准：提前/延后 0.1 或 0.5 秒，或重置；仅作用于当前这首歌。 */
     private fun showOffsetDialog() {
+        val song = currentSong ?: return
         val options = arrayOf("提前 0.1 秒", "延后 0.1 秒", "提前 0.5 秒", "延后 0.5 秒", "重置偏移")
         AlertDialog.Builder(this)
             .setTitle("歌词校准（当前 ${formatOffset(offsetMs)}）")
@@ -343,7 +348,7 @@ class PlayerActivity : AppCompatActivity() {
                     3 -> offsetMs + 500
                     else -> 0L
                 }
-                com.yj.firefly.data.Preferences.setLyricOffsetMs(this, offsetMs)
+                com.yj.firefly.data.Preferences.setLyricOffsetMs(this, song.id, offsetMs)
                 controller.playbackPosition.value?.let { updateAllProgress(it - offsetMs) }
                 Toast.makeText(this, "歌词偏移：${formatOffset(offsetMs)}", Toast.LENGTH_SHORT).show()
             }

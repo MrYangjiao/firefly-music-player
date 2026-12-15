@@ -14,7 +14,7 @@ object Preferences {
 
     private const val PREFS = "firefly_prefs"
     private const val KEY_ONLINE_LYRICS = "online_lyrics"
-    private const val KEY_LYRIC_OFFSET = "lyric_offset_ms"
+    private const val KEY_LYRIC_OFFSET_PREFIX = "lyric_offset_"
     private const val KEY_THEME_MODE = "theme_mode"
     private const val KEY_ACCENT = "accent_index"
 
@@ -35,12 +35,19 @@ object Preferences {
         prefs(context).edit().putBoolean(KEY_ONLINE_LYRICS, enabled).apply()
     }
 
-    /** 歌词时间偏移（毫秒）：正值表示歌词延后，负值表示提前；默认 0。 */
-    fun lyricOffsetMs(context: Context): Long =
-        prefs(context).getLong(KEY_LYRIC_OFFSET, 0L)
+    /**
+     * 单首歌的歌词时间偏移（毫秒）：正值表示歌词延后，负值表示提前；默认 0。
+     * 偏移按歌曲 ID 单独保存，互不影响。
+     */
+    fun lyricOffsetMs(context: Context, songId: Long): Long =
+        prefs(context).getLong(KEY_LYRIC_OFFSET_PREFIX + songId, 0L)
 
-    fun setLyricOffsetMs(context: Context, offsetMs: Long) {
-        prefs(context).edit().putLong(KEY_LYRIC_OFFSET, offsetMs).apply()
+    fun setLyricOffsetMs(context: Context, songId: Long, offsetMs: Long) {
+        val key = KEY_LYRIC_OFFSET_PREFIX + songId
+        prefs(context).edit().apply {
+            // 归零即视为未校准，删除该首条目，避免残留 0。
+            if (offsetMs == 0L) remove(key) else putLong(key, offsetMs)
+        }.apply()
     }
 
     /** 外观模式：0 跟随系统，1 浅色，2 深色。 */
